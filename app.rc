@@ -1,0 +1,16 @@
+// app.rc - Application icon and modal prompt dialog template.
+#include <windows.h>
+
+1 ICON "app.ico"
+
+// Modal prompt used for "Jump to hex offset" and "ASCII forward search".
+101 DIALOGEX 0, 0, 244, 64
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Prompt"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "", 1003, 7, 6, 230, 10
+    EDITTEXT        1001, 7, 19, 230, 14, ES_AUTOHSCROLL
+    DEFPUSHBUTTON  "OK", IDOK, 122, 40, 52, 16
+    PUSHBUTTON      "Cancel", IDCANCEL, 180, 40, 52, 16
+END
